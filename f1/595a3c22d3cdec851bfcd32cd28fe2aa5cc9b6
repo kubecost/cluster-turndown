@@ -1,0 +1,23 @@
+go.mod
+  s_564dce2a0fd51a::t_94f73fcefeee3f 3,6,13-18,26,29-30,32-45,47,59,62,68,72,75-78,80-82,84-92,94-97,101-107
+go.sum
+  s_564dce2a0fd51a::t_0c1ff0fe59807f 7-8,15-16,22-23,25-28,35-36,38-39,42-75,81-82,120-121,149-150,154-155,157-158,163-164,169-180,185-190,193-200,204-219,224-231,235-236,246-269
+test/tasks_test.go
+  s_564dce2a0fd51a::t_c6409a0f38d5a0 93
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f1595a3c22d3cdec851bfcd32cd28fe2aa5cc9b6",
+  "prompts": {},
+  "sessions": {
+    "s_564dce2a0fd51a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b7d42812-c93e-472f-a559-755081d293e7",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "jesse goodier <31039225+jessegoodier@users.noreply.github.com>"
+    }
+  }
+}
