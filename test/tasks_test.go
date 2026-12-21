@@ -90,7 +90,7 @@ func TestSerialExecution(t *testing.T) {
 	}
 
 	if err != nil {
-		t.Errorf(taskErrorLogMessage(err))
+		t.Error(taskErrorLogMessage(err))
 		return
 	}
 
