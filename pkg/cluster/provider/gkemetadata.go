@@ -89,23 +89,28 @@ func (md *GKEMetaData) GetMasterZone() string {
 
 	masterZone := md.getMasterZoneFromKubeEnv()
 	if masterZone == "" {
-		// kube-env is hidden when GKE metadata concealment or Workload Identity
-		// is enabled. Fall back to the cluster-location attribute, which holds
-		// the cluster's zone (zonal clusters) or region (regional clusters).
-		location, err := md.client.InstanceAttributeValue("cluster-location")
-		if err != nil {
-			log.Error().Msgf("Failed getting Master Zone from cluster-location instance attribute: %s", err.Error())
-			return ""
-		}
-
-		masterZone = strings.TrimSpace(location)
-		if masterZone == "" {
-			return ""
-		}
+		masterZone = md.getMasterZoneFromClusterLocation()
+	}
+	if masterZone == "" {
+		return ""
 	}
 
 	md.cache[GKEMetaDataMasterZoneKey] = masterZone
 	return masterZone
+}
+
+// getMasterZoneFromClusterLocation is the fallback used when kube-env is
+// hidden (GKE metadata concealment or Workload Identity). The cluster-location
+// attribute holds the cluster's zone (zonal clusters) or region (regional
+// clusters).
+func (md *GKEMetaData) getMasterZoneFromClusterLocation() string {
+	location, err := md.client.InstanceAttributeValue("cluster-location")
+	if err != nil {
+		log.Error().Msgf("Failed getting Master Zone from cluster-location instance attribute: %s", err.Error())
+		return ""
+	}
+
+	return strings.TrimSpace(location)
 }
 
 func (md *GKEMetaData) getMasterZoneFromKubeEnv() string {
